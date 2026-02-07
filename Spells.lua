@@ -929,21 +929,34 @@ Necrosis.Warlock_Lists = {
 
 	},
 	["spell_stones"] = {
+		-- TBC Classic item IDs
+		spell_tbc			= {id = 5522, }, -- Spellstone (TBC)
+		greater_spell_tbc	= {id = 13602, }, -- Greater Spellstone (TBC)
+		major_spell_tbc		= {id = 13603, }, -- Major Spellstone (TBC)
+		master_spell_tbc	= {id = 22646, }, -- Master Spellstone (TBC)
+		-- WotLK item IDs
 		spell				= {id = 41191, }, --
 		greater_spell		= {id = 41192, }, --
 		major_spell			= {id = 41193, }, --
 		master_spell		= {id = 41194, }, --
 		demonic_spell		= {id = 41195, }, --
-		grand_spell			= {id = 41196, }, --		
+		grand_spell			= {id = 41196, }, --
 	},
 	["fire_stones"] = {
-		lesser_fire			= {id = 41170, }, -- 
+		-- TBC Classic item IDs
+		lesser_fire_tbc		= {id = 1254, }, -- Lesser Firestone (TBC)
+		fire_tbc			= {id = 13699, }, -- Firestone (TBC)
+		greater_fire_tbc	= {id = 13700, }, -- Greater Firestone (TBC)
+		major_fire_tbc		= {id = 13701, }, -- Major Firestone (TBC)
+		master_fire_tbc		= {id = 22128, }, -- Master Firestone (TBC)
+		-- WotLK item IDs
+		lesser_fire			= {id = 41170, }, --
 		fire				= {id = 41169, }, --
 		greater_fire		= {id = 41171, }, --
 		major_fire			= {id = 41172, }, --
 		master_fire			= {id = 40773, }, --
 		fel_fire			= {id = 41173, }, --
-		grand_fire			= {id = 41174, }, --	
+		grand_fire			= {id = 41174, }, --
 	},
 	["auras"] = { -- buffs and debuffs
 		fear_ward			= {id = 19337, }, -- Dwarf priest racial trait
@@ -1127,16 +1140,27 @@ function Necrosis.GetSpellById(id) -- return the Warlock_Spells table (pointer)
 end
 
 function Necrosis.GetSpellCastName(usage)
-	
-	if Necrosis.Warlock_Spell_Use[usage] -- 
+
+	if Necrosis.Warlock_Spell_Use[usage] --
 	then
-	
+
 		if usage == "soulstone" then
 		--print("SS",Necrosis.Warlock_Spells[Necrosis.Warlock_Spell_Use[usage]].CastName)
 		end
-		
-		return	
+
+		return
 		Necrosis.Warlock_Spells[Necrosis.Warlock_Spell_Use[usage]].CastName
+	else
+		return ""
+	end
+end
+
+-- TBC Classic Compatibility: Get just the base spell name without rank/subtext
+-- Secure action buttons in TBC need just the spell name, not "Spell Name(Rank X)"
+function Necrosis.GetSpellBaseName(usage)
+	if Necrosis.Warlock_Spell_Use[usage] then
+		-- Use the .Name field which stores just the base spell name
+		return Necrosis.Warlock_Spells[Necrosis.Warlock_Spell_Use[usage]].Name or ""
 	else
 		return ""
 	end

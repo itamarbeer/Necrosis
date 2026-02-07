@@ -76,7 +76,9 @@ function Necrosis:CreateWarlockUI()
 	frame:SetNormalTexture("Interface\\AddOns\\Necrosis\\UI\\SpellTimerButton-Normal")
 	frame:SetPushedTexture("Interface\\AddOns\\Necrosis\\UI\\SpellTimerButton-Pushed")
 	frame:SetHighlightTexture("Interface\\AddOns\\Necrosis\\UI\\SpellTimerButton-Highlight")
-	frame:RegisterForClicks("AnyUp")
+	-- TBC Classic: Use both AnyUp and AnyDown
+	frame:RegisterForClicks("AnyUp", "AnyDown")
+	frame:Enable()
 
 	-- Create the timer anchor || Création des ancres des timers
 	self:CreateTimerAnchor()
@@ -124,7 +126,9 @@ function Necrosis:CreateWarlockUI()
 	frame:SetWidth(58)
 	frame:SetHeight(58)
 	frame:RegisterForDrag("LeftButton")
-	frame:RegisterForClicks("AnyUp")
+	-- TBC Classic: Use both AnyUp and AnyDown
+	frame:RegisterForClicks("AnyUp", "AnyDown")
+	frame:Enable()
 	frame:Show()
 
 	-- Place the button window at its saved location || Placement de la fenêtre à l'endroit sauvegardé ou à l'emplacement par défaut
@@ -177,7 +181,9 @@ local function CreateStoneButton(stone)
 	frame:SetNormalTexture(b.norm) --("Interface\\AddOns\\Necrosis\\UI\\"..stone.."Button-01")
 	frame:SetHighlightTexture(b.high) --("Interface\\AddOns\\Necrosis\\UI\\"..stone.."Button-0"..num)
 	frame:RegisterForDrag("LeftButton")
-	frame:RegisterForClicks("AnyUp")
+	-- TBC Classic: Use both AnyUp and AnyDown
+	frame:RegisterForClicks("AnyUp", "AnyDown")
+	frame:Enable()
 	frame:Show()
 
 
@@ -193,10 +199,45 @@ local function CreateStoneButton(stone)
 	end)
 	frame:SetScript("OnDragStop", function(self) Necrosis:OnDragStop(self) end)
 
+	-- TBC Debug: Add click logging for stone buttons
+	frame:SetScript("PreClick", function(self, button, down)
+		if Necrosis.Debug.clicks then
+			local t1 = self:GetAttribute("type1")
+			local s1 = self:GetAttribute("spell1")
+			local t2 = self:GetAttribute("type2")
+			local s2 = self:GetAttribute("spell2")
+			local m1 = self:GetAttribute("macrotext1")
+			Necrosis:DebugLog("[TBC] Stone PreClick: "
+				.." name='"..tostring(self:GetName()).."'"
+				.." button='"..tostring(button).."'"
+				.." type1='"..tostring(t1).."'"
+				.." spell1='"..tostring(s1).."'"
+				.." type2='"..tostring(t2).."'"
+				.." spell2='"..tostring(s2).."'"
+				.." macro1='"..tostring(m1 and "set" or "nil").."'"
+			)
+		end
+	end)
+
 	-- Attributes specific to the soulstone button || Attributs spécifiques à la pierre d'âme
 	-- if there are no restrictions while in combat, then allow the stone to be cast || Ils permettent de caster la pierre sur soi si pas de cible et hors combat
 	if stone == Necrosis.Warlock_Buttons.soul_stone.f then
-		frame:SetScript("PreClick", function(self)
+		frame:SetScript("PreClick", function(self, button, down)
+			-- TBC Debug logging
+			if Necrosis.Debug.clicks then
+				local t1 = self:GetAttribute("type1")
+				local s1 = self:GetAttribute("spell1")
+				local t2 = self:GetAttribute("type2")
+				local s2 = self:GetAttribute("spell2")
+				Necrosis:DebugLog("[TBC] SoulStone PreClick: "
+					.." button='"..tostring(button).."'"
+					.." type1='"..tostring(t1).."'"
+					.." spell1='"..tostring(s1).."'"
+					.." type2='"..tostring(t2).."'"
+					.." spell2='"..tostring(s2).."'"
+				)
+			end
+			-- Original soulstone logic
 			if not (InCombatLockdown() or UnitIsFriend("player","target")) then
 				self:SetAttribute("unit", "player")
 			end
@@ -266,7 +307,9 @@ local function CreateMenuButton(button)
 	frame:SetNormalTexture(b.norm) 
 	frame:SetHighlightTexture(b.high) 
 	frame:RegisterForDrag("LeftButton")
+	-- TBC Classic: Menu buttons use only AnyUp to avoid double-fire (open then close)
 	frame:RegisterForClicks("AnyUp")
+	frame:Enable()
 	frame:Show()
 
 	-- Edit the scripts associated with the button || Edition des scripts associés au bouton
@@ -327,7 +370,9 @@ function Necrosis:CreateMenuItem(i)
 		frame:SetWidth(40)
 		frame:SetHeight(40)
 		frame:SetHighlightTexture(b.high) --("Interface\\AddOns\\Necrosis\\UI\\"...)
-		frame:RegisterForClicks("LeftButtonUp", "MiddleButtonUp" , "RightButtonUp")
+		-- TBC Classic Compatibility: Use both AnyUp and AnyDown for secure buttons
+	frame:RegisterForClicks("AnyUp", "AnyDown")
+	frame:Enable()
 --
 -- essai bt movable
 		frame:RegisterForDrag("MiddleButton")
@@ -346,16 +391,43 @@ function Necrosis:CreateMenuItem(i)
 	frame:SetNormalTexture(b.norm)
 	frame:Hide()
 
-	-- Edit the scripts associated with the button || Edition des scripts associés au bouton 
-	frame:SetScript("OnEnter", function(self) 
+	-- Edit the scripts associated with the button || Edition des scripts associés au bouton
+	frame:SetScript("OnEnter", function(self)
 	Necrosis:BuildButtonTooltip(self)
 	--Necrosis:OnDragStart(self)
 	end)
 	frame:SetScript("OnDragStart", frame.StartMoving)
 	frame:SetScript("OnDragStop", frame.StopMovingOrSizing)
 	frame:SetScript("OnLeave", function(self)
-	GameTooltip:Hide() 
+	GameTooltip:Hide()
 	--Necrosis:OnDragStop(self)
+	end)
+
+	-- TBC Debug: Add click logging
+	frame:SetScript("PreClick", function(self, button, down)
+		if Necrosis.Debug.clicks then
+			local t = self:GetAttribute("type")
+			local s = self:GetAttribute("spell")
+			local t1 = self:GetAttribute("type1")
+			local s1 = self:GetAttribute("spell1")
+			Necrosis:DebugLog("[TBC] PreClick: "
+				.." name='"..tostring(self:GetName()).."'"
+				.." button='"..tostring(button).."'"
+				.." high_of='"..tostring(self.high_of).."'"
+				.." type='"..tostring(t).."'"
+				.." spell='"..tostring(s).."'"
+				.." type1='"..tostring(t1).."'"
+				.." spell1='"..tostring(s1).."'"
+			)
+		end
+	end)
+	frame:SetScript("PostClick", function(self, button, down)
+		if Necrosis.Debug.clicks then
+			Necrosis:DebugLog("[TBC] PostClick: "
+				.." name='"..tostring(self:GetName()).."'"
+				.." button='"..tostring(button).."'"
+			)
+		end
 	end)
 	
 
@@ -406,7 +478,9 @@ function Necrosis:CreateWarlockPopup()
 	frame:SetHeight(40)
 	frame:SetNormalTexture("Interface\\AddOns\\Necrosis\\UI\\ShadowTrance-Icon")
 	frame:RegisterForDrag("LeftButton")
-	frame:RegisterForClicks("AnyUp")
+	-- TBC Classic: Use both AnyUp and AnyDown
+	frame:RegisterForClicks("AnyUp", "AnyDown")
+	frame:Enable()
 	frame:Hide()
 
 	-- Edit scripts associated with the button || Edition des scripts associés au bouton
@@ -483,7 +557,9 @@ function Necrosis:CreateWarlockPopup()
 	frame:SetHeight(40)
 	frame:SetNormalTexture("Interface\\AddOns\\Necrosis\\UI\\DemonAlert")
 	frame:RegisterForDrag("LeftButton")
-	frame:RegisterForClicks("AnyUp")
+	-- TBC Classic: Use both AnyUp and AnyDown
+	frame:RegisterForClicks("AnyUp", "AnyDown")
+	frame:Enable()
 	frame:SetAlpha(0/100)
 	local high = Necrosis.GetSpellCastName("enslave")
 	
@@ -548,7 +624,9 @@ function Necrosis:CreateWarlockPopup()
 	frame:SetHeight(40)
 	frame:SetNormalTexture("Interface\\AddOns\\Necrosis\\UI\\ElemAlert")
 	frame:RegisterForDrag("LeftButton")
-	frame:RegisterForClicks("AnyUp")
+	-- TBC Classic: Use both AnyUp and AnyDown
+	frame:RegisterForClicks("AnyUp", "AnyDown")
+	frame:Enable()
 	frame:SetAlpha(0/100)
 	local hight_rank = Necrosis.GetSpellCastName("banish")
 	

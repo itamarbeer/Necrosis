@@ -1,7 +1,26 @@
 --[[
-    Necrosis 
+    Necrosis
     Copyright (C) - copyright file included in this release
 --]]
+
+-- TBC Classic Compatibility Layer
+-- C_Container APIs only exist in WotLK+, TBC Classic 2.5.5 uses legacy APIs
+local Container
+if C_Container and C_Container.GetContainerNumSlots then
+    Container = C_Container
+else
+    Container = {
+        GetBagName = GetBagName,
+        GetContainerNumSlots = GetContainerNumSlots,
+        GetContainerItemLink = GetContainerItemLink,
+        GetContainerItemInfo = GetContainerItemInfo,
+        GetContainerItemCooldown = GetContainerItemCooldown,
+        PickupContainerItem = PickupContainerItem,
+    }
+end
+
+-- Export the Container wrapper for use by other files
+Necrosis.Container = Container
 
 Necrosis.Utils = {}
 
@@ -89,7 +108,7 @@ end
  At times, at some initial logins, it seems this returns nil...
 --]]
 function Necrosis.Utils.GetBagName(container)
-	local name = C_Container.GetBagName(container)
+	local name = Necrosis.Container.GetBagName(container)
 	local id = nil
 	-- for some reason the API will not return info for Backpack or the name not be in cache
 	if name == "Backpack" 

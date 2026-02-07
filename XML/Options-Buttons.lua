@@ -58,7 +58,7 @@ function Necrosis:SetButtonsConfig()
 		FontString:SetPoint("TOP", frame, "TOP", 85, -25)
 
 		-- Boutons
-		frame = CreateFrame("Button", nil, NecrosisButtonsConfig1, "OptionsButtonTemplate")
+		frame = CreateFrame("Button", nil, NecrosisButtonsConfig1, "UIPanelButtonTemplate")
 		frame:SetText(">>>")
 		frame:EnableMouse(true)
 		frame:Show()
@@ -70,7 +70,7 @@ function Necrosis:SetButtonsConfig()
 			NecrosisButtonsConfig1:Hide()
 		end)
 
-		frame = CreateFrame("Button", nil, NecrosisButtonsConfig1, "OptionsButtonTemplate")
+		frame = CreateFrame("Button", nil, NecrosisButtonsConfig1, "UIPanelButtonTemplate")
 		frame:SetText("<<<")
 		frame:EnableMouse(true)
 		frame:Show()
@@ -105,7 +105,7 @@ function Necrosis:SetButtonsConfig()
 		FontString:SetPoint("TOP", frame, "TOP", 90, -60)
 
 		-- Boutons de navigation
-		frame = CreateFrame("Button", nil, NecrosisButtonsConfig2, "OptionsButtonTemplate")
+		frame = CreateFrame("Button", nil, NecrosisButtonsConfig2, "UIPanelButtonTemplate")
 		frame:SetText(">>>")
 		frame:EnableMouse(true)
 		frame:Show()
@@ -117,7 +117,7 @@ function Necrosis:SetButtonsConfig()
 			NecrosisButtonsConfig2:Hide()
 		end)
 
-		frame = CreateFrame("Button", nil, NecrosisButtonsConfig2, "OptionsButtonTemplate")
+		frame = CreateFrame("Button", nil, NecrosisButtonsConfig2, "UIPanelButtonTemplate")
 		frame:SetText("<<<")
 		frame:EnableMouse(true)
 		frame:Show()
@@ -280,7 +280,7 @@ function Necrosis:SetButtonsConfig()
 		end);
 
 		-- now create 12 mount selection buttons in 2 rows of 6 buttons each (similar to the layout in the companion's frame)
-		frame = CreateFrame("CheckButton", "NecrosisCompanionButton1", NecrosisButtonsConfig2, "CompanionButtonTemplate")
+		frame = CreateFrame("CheckButton", "NecrosisCompanionButton1", NecrosisButtonsConfig2, "ActionButtonTemplate")
 		frame:SetID("1")
 		frame:EnableMouse(true)
 		frame:Show()
@@ -291,7 +291,7 @@ function Necrosis:SetButtonsConfig()
 		frame:SetScript("OnDragStart", NecrosisCompanionButton_OnDrag)
 		frame:SetScript("OnReceiveDrag", nil)
 
-		frame = CreateFrame("CheckButton", "NecrosisCompanionButton2", NecrosisButtonsConfig2, "CompanionButtonTemplate")
+		frame = CreateFrame("CheckButton", "NecrosisCompanionButton2", NecrosisButtonsConfig2, "ActionButtonTemplate")
 		frame:SetID("2")
 		frame:EnableMouse(true)
 		frame:Show()
@@ -302,7 +302,7 @@ function Necrosis:SetButtonsConfig()
 		frame:SetScript("OnDragStart", NecrosisCompanionButton_OnDrag)
 		frame:SetScript("OnReceiveDrag", nil)
 
-		frame = CreateFrame("CheckButton", "NecrosisCompanionButton3", NecrosisButtonsConfig2, "CompanionButtonTemplate")
+		frame = CreateFrame("CheckButton", "NecrosisCompanionButton3", NecrosisButtonsConfig2, "ActionButtonTemplate")
 		frame:SetID("3")
 		frame:EnableMouse(true)
 		frame:Show()
@@ -313,7 +313,7 @@ function Necrosis:SetButtonsConfig()
 		frame:SetScript("OnDragStart", NecrosisCompanionButton_OnDrag)
 		frame:SetScript("OnReceiveDrag", nil)
 
-		frame = CreateFrame("CheckButton", "NecrosisCompanionButton4", NecrosisButtonsConfig2, "CompanionButtonTemplate")
+		frame = CreateFrame("CheckButton", "NecrosisCompanionButton4", NecrosisButtonsConfig2, "ActionButtonTemplate")
 		frame:SetID("4")
 		frame:EnableMouse(true)
 		frame:Show()
@@ -324,7 +324,7 @@ function Necrosis:SetButtonsConfig()
 		frame:SetScript("OnDragStart", NecrosisCompanionButton_OnDrag)
 		frame:SetScript("OnReceiveDrag", nil)
 
-		frame = CreateFrame("CheckButton", "NecrosisCompanionButton5", NecrosisButtonsConfig2, "CompanionButtonTemplate")
+		frame = CreateFrame("CheckButton", "NecrosisCompanionButton5", NecrosisButtonsConfig2, "ActionButtonTemplate")
 		frame:SetID("5")
 		frame:EnableMouse(true)
 		frame:Show()
@@ -335,7 +335,7 @@ function Necrosis:SetButtonsConfig()
 		frame:SetScript("OnDragStart", NecrosisCompanionButton_OnDrag)
 		frame:SetScript("OnReceiveDrag", nil)
 
-		frame = CreateFrame("CheckButton", "NecrosisCompanionButton6", NecrosisButtonsConfig2, "CompanionButtonTemplate")
+		frame = CreateFrame("CheckButton", "NecrosisCompanionButton6", NecrosisButtonsConfig2, "ActionButtonTemplate")
 		frame:SetID("6")
 		frame:EnableMouse(true)
 		frame:Show()
@@ -346,7 +346,7 @@ function Necrosis:SetButtonsConfig()
 		frame:SetScript("OnDragStart", NecrosisCompanionButton_OnDrag)
 		frame:SetScript("OnReceiveDrag", nil)
 
-		frame = CreateFrame("CheckButton", "NecrosisCompanionButton7", NecrosisButtonsConfig2, "CompanionButtonTemplate")
+		frame = CreateFrame("CheckButton", "NecrosisCompanionButton7", NecrosisButtonsConfig2, "ActionButtonTemplate")
 		frame:SetID("7")
 		frame:EnableMouse(true)
 		frame:Show()
@@ -357,7 +357,7 @@ function Necrosis:SetButtonsConfig()
 		frame:SetScript("OnDragStart", NecrosisCompanionButton_OnDrag)
 		frame:SetScript("OnReceiveDrag", nil)
 
-		frame = CreateFrame("CheckButton", "NecrosisCompanionButton8", NecrosisButtonsConfig2, "CompanionButtonTemplate")
+		frame = CreateFrame("CheckButton", "NecrosisCompanionButton8", NecrosisButtonsConfig2, "ActionButtonTemplate")
 		frame:SetID("8")
 		frame:EnableMouse(true)
 		frame:Show()
@@ -368,7 +368,7 @@ function Necrosis:SetButtonsConfig()
 		frame:SetScript("OnDragStart", NecrosisCompanionButton_OnDrag)
 		frame:SetScript("OnReceiveDrag", nil)
 
-		frame = CreateFrame("CheckButton", "NecrosisCompanionButton9", NecrosisButtonsConfig2, "CompanionButtonTemplate")
+		frame = CreateFrame("CheckButton", "NecrosisCompanionButton9", NecrosisButtonsConfig2, "ActionButtonTemplate")
 		frame:SetID("9")
 		frame:EnableMouse(true)
 		frame:Show()
@@ -379,7 +379,7 @@ function Necrosis:SetButtonsConfig()
 		frame:SetScript("OnDragStart", NecrosisCompanionButton_OnDrag)
 		frame:SetScript("OnReceiveDrag", nil)
 
-		frame = CreateFrame("CheckButton", "NecrosisCompanionButton10", NecrosisButtonsConfig2, "CompanionButtonTemplate")
+		frame = CreateFrame("CheckButton", "NecrosisCompanionButton10", NecrosisButtonsConfig2, "ActionButtonTemplate")
 		frame:SetID("10")
 		frame:EnableMouse(true)
 		frame:Show()
@@ -390,7 +390,7 @@ function Necrosis:SetButtonsConfig()
 		frame:SetScript("OnDragStart", NecrosisCompanionButton_OnDrag)
 		frame:SetScript("OnReceiveDrag", nil)
 
-		frame = CreateFrame("CheckButton", "NecrosisCompanionButton11", NecrosisButtonsConfig2, "CompanionButtonTemplate")
+		frame = CreateFrame("CheckButton", "NecrosisCompanionButton11", NecrosisButtonsConfig2, "ActionButtonTemplate")
 		frame:SetID("11")
 		frame:EnableMouse(true)
 		frame:Show()
@@ -401,7 +401,7 @@ function Necrosis:SetButtonsConfig()
 		frame:SetScript("OnDragStart", NecrosisCompanionButton_OnDrag)
 		frame:SetScript("OnReceiveDrag", nil)
 
-		frame = CreateFrame("CheckButton", "NecrosisCompanionButton12", NecrosisButtonsConfig2, "CompanionButtonTemplate")
+		frame = CreateFrame("CheckButton", "NecrosisCompanionButton12", NecrosisButtonsConfig2, "ActionButtonTemplate")
 		frame:SetID("12")
 		frame:EnableMouse(true)
 		frame:Show()
@@ -413,7 +413,7 @@ function Necrosis:SetButtonsConfig()
 		frame:SetScript("OnReceiveDrag", nil)
 
 		-- create the left/right mount containers which will hold the selected mounts
-		frame = CreateFrame("CheckButton", "NecrosisSelectedMountLeft", NecrosisMountsSelectionFrame, "CompanionButtonTemplate")
+		frame = CreateFrame("CheckButton", "NecrosisSelectedMountLeft", NecrosisMountsSelectionFrame, "ActionButtonTemplate")
 		frame:EnableMouse(true)
 		frame:Show()
 		frame:ClearAllPoints()
@@ -423,7 +423,7 @@ function Necrosis:SetButtonsConfig()
 		frame:SetScript("OnDragStart", nil)
 		frame:SetScript("OnReceiveDrag", NecrosisSelectedMountButton_OnReceiveDrag)
 
-		frame = CreateFrame("CheckButton", "NecrosisSelectedMountRight", NecrosisMountsSelectionFrame, "CompanionButtonTemplate")
+		frame = CreateFrame("CheckButton", "NecrosisSelectedMountRight", NecrosisMountsSelectionFrame, "ActionButtonTemplate")
 		frame:EnableMouse(true)
 		frame:Show()
 		frame:ClearAllPoints()
@@ -501,21 +501,81 @@ end
 ------------------------------------------------------------------------------------------------------
 -- MOUNT FUNCTIONS
 ------------------------------------------------------------------------------------------------------
+
+-- TBC Classic: Warlock mount spell IDs
+local TBC_WARLOCK_MOUNTS = {5784, 23161} -- Felsteed, Dreadsteed
+
+-- TBC Classic: Scan bags for mount items
+local function GetTBCBagMounts()
+	local mounts = {}
+	local Container = Necrosis.Container or {}
+
+	-- Scan all bags
+	for bag = 0, 4 do
+		local numSlots = Container.GetContainerNumSlots and Container.GetContainerNumSlots(bag) or 0
+		for slot = 1, numSlots do
+			local itemID = Container.GetContainerItemID and Container.GetContainerItemID(bag, slot)
+			if itemID then
+				local itemName, _, _, _, _, itemType, itemSubType, _, _, itemIcon = GetItemInfo(itemID)
+				-- Check if it's a mount (Miscellaneous > Mount)
+				if itemSubType == "Mount" or itemSubType == "Mounts" then
+					table.insert(mounts, {
+						name = itemName,
+						itemID = itemID,
+						icon = itemIcon,
+						isItem = true,
+						bag = bag,
+						slot = slot
+					})
+				end
+			end
+		end
+	end
+
+	-- Also add warlock mount spells
+	for _, spellID in ipairs(TBC_WARLOCK_MOUNTS) do
+		local name, _, icon = GetSpellInfo(spellID)
+		if name and icon then
+			table.insert(mounts, {
+				name = name,
+				spellID = spellID,
+				icon = icon,
+				isItem = false
+			})
+		end
+	end
+
+	return mounts
+end
+
 function Necrosis:SetCompanionPage(num)
-	
+	-- Safety check for nil frame
+	if not NecrosisMountsSelectionFrame then return end
+
 	NecrosisMountsSelectionFrame.pageMount = num;
 
+	-- TBC Classic Compatibility: Use warlock mount spells instead of C_MountJournal
+	if not C_MountJournal then
+		local mounts = GetTBCWarlockMounts()
+		local maxpage = math.max(1, math.ceil(#mounts / NECROSIS_COMPANIONS_PER_PAGE))
+		num = num + 1
+		if NecrosisCompanionPageNumber then
+			NecrosisCompanionPageNumber:SetFormattedText(NECROSIS_PAGE_NUMBER, num, maxpage)
+		end
+		if NecrosisCompanionPrevButton then NecrosisCompanionPrevButton:Disable() end
+		if NecrosisCompanionNextButton then NecrosisCompanionNextButton:Disable() end
+		Necrosis:UpdateMountButtons()
+		return
+	end
+
 	num = num + 1;	--For easier usage
-	--local maxpage = ceil(GetNumCompanions("MOUNT")/NECROSIS_COMPANIONS_PER_PAGE);
 	C_MountJournal.SetAllTypeFilters(true)
 	C_MountJournal.SetCollectedFilterSetting(1, true)
 	C_MountJournal.SetCollectedFilterSetting(2, false)
 
 	local maxpage = ceil(C_MountJournal.GetNumDisplayedMounts()/NECROSIS_COMPANIONS_PER_PAGE);
-	
-	
-	NecrosisCompanionPageNumber:SetFormattedText(NECROSIS_PAGE_NUMBER, num, maxpage);
 
+	NecrosisCompanionPageNumber:SetFormattedText(NECROSIS_PAGE_NUMBER, num, maxpage);
 
 	if ( num <= 1 ) then
 		NecrosisCompanionPrevButton:Disable();
@@ -530,7 +590,6 @@ function Necrosis:SetCompanionPage(num)
 	end
 
 	Necrosis:UpdateMountButtons();
-	--PetPaperDollFrame_UpdateCompanionCooldowns();
 end
 
 function Necrosis:UpdateMountButtons()
@@ -538,16 +597,43 @@ function Necrosis:UpdateMountButtons()
 	local creatureID, creatureName, spellID, icon, active;
 	local offset, selected;
 
+	-- Safety check
+	if not NecrosisMountsSelectionFrame then return end
+	if not NECROSIS_COMPANIONS_PER_PAGE then return end
+
+	-- TBC Classic Compatibility: Scan bags for mount items + warlock spells
+	if not C_MountJournal then
+		local mounts = GetTBCBagMounts()
+		for i = 1, NECROSIS_COMPANIONS_PER_PAGE do
+			button = _G["NecrosisCompanionButton"..i]
+			if button then
+				local mount = mounts[i]
+				if mount then
+					button.creatureID = mount.name
+					button.spellID = mount.spellID or nil
+					button.itemID = mount.itemID or nil
+					button.isItem = mount.isItem
+					button.active = true
+					button:SetNormalTexture(mount.icon)
+					button:Enable()
+					if button.SetChecked then button:SetChecked(false) end
+				else
+					button:Disable()
+					button:SetNormalTexture("")
+					button.spellID = nil
+					button.itemID = nil
+				end
+			end
+		end
+		return
+	end
+
 	offset = (NecrosisMountsSelectionFrame.pageMount or 0)*NECROSIS_COMPANIONS_PER_PAGE;
-	--offset = 0;
 	selected = FindCompanionIndex(NecrosisMountsSelectionFrame.idMount);
-	--selected = 0;
 
 	for i = 1, NECROSIS_COMPANIONS_PER_PAGE do
 		button = _G["NecrosisCompanionButton"..i];
 		id = i + (offset or 0);
-		--creatureID, creatureName, spellID, icon, active = GetCompanionInfo("MOUNT", id);
-		--creatureName, spellID, icon, active, isUsable, sourceType, isFavorite, isFactionSpecific, faction, hideOnChar, isCollected = C_MountJournal.GetMountInfo(id)
 		name, spellID, icon, isActive, isUsable, sourceType, isFavorite, isFactionSpecific, faction, shouldHideOnChar, isCollected, mountID = C_MountJournal.GetDisplayedMountInfo(id)
 		button.creatureID = name;
 		button.spellID = spellID;
@@ -558,46 +644,35 @@ function Necrosis:UpdateMountButtons()
 		else
 			button:Disable();
 		end
-		--print (id,name,isCollected)
 		if ( (id == selected) and name ) then
 			button:SetChecked(true);
 		else
 			button:SetChecked(false);
 		end
 
-		if ( isCollected ) then
-			_G["NecrosisCompanionButton"..i.."ActiveTexture"]:Show();
-		else
-			_G["NecrosisCompanionButton"..i.."ActiveTexture"]:Hide();
+		local activeTexture = _G["NecrosisCompanionButton"..i.."ActiveTexture"]
+		if activeTexture then
+			if ( isCollected ) then
+				activeTexture:Show();
+			else
+				activeTexture:Hide();
+			end
 		end
 	end
 
 	if ( selected > 0 ) then
-		--creatureID, creatureName, spellID, icon, active = GetCompanionInfo("MOUNT", selected);
-		creatureName, spellID, icon, active, isUsable, sourceType, isFavorite, isFactionSpecific, faction, shouldHideOnChar, isCollected, mountID = C_MountJournal.GetMountInfoByID(selected)	
+		creatureName, spellID, icon, active, isUsable, sourceType, isFavorite, isFactionSpecific, faction, shouldHideOnChar, isCollected, mountID = C_MountJournal.GetMountInfoByID(selected)
 		creatureID = creatureName;
-	end
-	if ( active and creatureID ) then
---			CompanionSummonButton:SetText(PetPaperDollFrameCompanionFrame.mode == "MOUNT" and BINDING_NAME_DISMOUNT or PET_DISMISS);
---		else
---			CompanionSummonButton:SetText(PetPaperDollFrameCompanionFrame.mode == "MOUNT" and MOUNT or SUMMON);
---		end
 	end
 end
 
 function FindCompanionIndex(creatureID, mode)
---[[
-	if ( not mode ) then
-		mode = NecrosisMountsSelectionFrame.mode;
+	-- TBC Classic Compatibility
+	if not C_MountJournal then
+		return 0
 	end
-	if (not creatureID ) then
-		creatureID = (NecrosisMountsSelectionFrame.mode=="MOUNT") and NecrosisMountsSelectionFrame.idMount or NecrosisMountsSelectionFrame.idCritter;
-	end
---]]
-	--for i=1,GetNumCompanions("MOUNT") do
+
 	for i=1,C_MountJournal.GetNumDisplayedMounts() do
-		
-	
 		if ( GetCompanionInfo("MOUNT", i) == creatureID ) then
 			return i;
 		end
@@ -607,6 +682,16 @@ end
 
 
 function NecrosisCompanionButton_OnDrag(self)
+	-- TBC Classic: Use item or spell pickup
+	if not C_MountJournal then
+		if self.isItem and self.itemID then
+			PickupItem(self.itemID)
+		elseif self.spellID then
+			PickupSpell(self.spellID)
+		end
+		return
+	end
+
 	local offset = (NecrosisMountsSelectionFrame.pageMount or 0) * NECROSIS_COMPANIONS_PER_PAGE;
 	local dragged = self:GetID() + offset;
 	PickupCompanion("MOUNT", dragged );
@@ -631,67 +716,102 @@ end
 
 function NecrosisSelectedMountButton_OnReceiveDrag(self)
 	local infoType, info1, info2 = GetCursorInfo();
-	--print (GetCursorInfo());
-	if (infoType == "companion") then
+	local creatureName, spellID, itemID, icon, active, creatureID
+
+	-- TBC Classic: Handle item drag for mount items
+	if infoType == "item" then
+		itemID = info1
+		creatureName, _, _, _, _, _, _, _, _, icon = GetItemInfo(itemID)
+		creatureID = creatureName
+		spellID = nil
+		active = true
+	elseif infoType == "spell" then
+		-- info1 is spell ID for TBC
+		spellID = info1
+		creatureName, _, icon = GetSpellInfo(spellID)
+		creatureID = creatureName
+		itemID = nil
+		active = true
+	elseif (infoType == "companion") then
+		if not C_MountJournal then
+			ClearCursor()
+			return
+		end
 		-- info1 contains the mount index
-		-- info2 contains the companion type, e.g. "MOUNT" or "CRITTER"
-	  --local creatureID, creatureName, spellID, icon, active = GetCompanionInfo("MOUNT", info1);
-	  local creatureName, spellID, icon, active, isUsable, sourceType, isFavorite, isFactionSpecific, faction, shouldHideOnChar, isCollected, mountID = C_MountJournal.GetDisplayedMountInfo(info1)	
-	  	
-	  local creatureID = creatureName;
-
-		local button = _G[self:GetName()];
-
-		-- a mount was dragged to the left/right selected mount button boxes, so save the spellID to savedvariables
-		-- note:
-		--   using spellID because the API GetSpellInfo() will always return the correctly localised creature name.
-		--   The creatureID cannot be used because the API GetCompanionInfo() does not always return the correctly localised creature name.
-		if (button == NecrosisSelectedMountLeft) then
-			NecrosisConfig.LeftMount = spellID;
-		end
-		if (button == NecrosisSelectedMountRight) then
-			NecrosisConfig.RightMount = spellID;
-		end
-
-		button.creatureID = creatureID;
-		button.creatureName = creatureName;
-		button.spellID = spellID;
-		button.active = active;
-
-		if ( creatureID ) then
-			button:SetNormalTexture(icon);
-			button:Enable();
-		else
-			button:Disable();
-		end
-
-		if ( active ) then
-			_G[self:GetName().."ActiveTexture"]:Show();
-		else
-			_G[self:GetName().."ActiveTexture"]:Hide();
-		end
-
-		--update mount button (on the sphere) and also the keybindings
-		Necrosis:StoneAttribute("Own");
-		--Necrosis:BindName();
-
+		local isUsable, sourceType, isFavorite, isFactionSpecific, faction, shouldHideOnChar, isCollected, mountID
+		creatureName, spellID, icon, active, isUsable, sourceType, isFavorite, isFactionSpecific, faction, shouldHideOnChar, isCollected, mountID = C_MountJournal.GetDisplayedMountInfo(info1)
+		creatureID = creatureName
+		itemID = nil
+	else
+		ClearCursor()
+		return
 	end
+
+	local button = _G[self:GetName()];
+
+	-- Save mount to config - store itemID for items, spellID for spells
+	if (button == NecrosisSelectedMountLeft) then
+		NecrosisConfig.LeftMount = spellID
+		NecrosisConfig.LeftMountItem = itemID
+	end
+	if (button == NecrosisSelectedMountRight) then
+		NecrosisConfig.RightMount = spellID
+		NecrosisConfig.RightMountItem = itemID
+	end
+
+	button.creatureID = creatureID;
+	button.creatureName = creatureName;
+	button.spellID = spellID;
+	button.itemID = itemID;
+	button.active = active;
+
+	if ( creatureID ) then
+		button:SetNormalTexture(icon);
+		button:Enable();
+	else
+		button:Disable();
+	end
+
+	local activeTexture = _G[self:GetName().."ActiveTexture"]
+	if activeTexture then
+		if ( active ) then
+			activeTexture:Show();
+		else
+			activeTexture:Hide();
+		end
+	end
+
+	--update mount button (on the sphere) and also the keybindings
+	Necrosis:StoneAttribute("Own");
+	--Necrosis:BindName();
+
 	ClearCursor();
 end
 
 function NecrosisInitSelectedMountButton(button, id)
-	--print (button, id)
 	if ( id ) then
-		--local mounts = GetNumCompanions("MOUNT");
+		-- TBC Classic: Use GetSpellInfo directly for warlock mounts
+		if not C_MountJournal then
+			local creatureName, _, icon = GetSpellInfo(id)
+			if creatureName then
+				button.creatureID = creatureName
+				button.creatureName = creatureName
+				button.spellID = id
+				button.active = IsSpellKnown(id)
+				button:SetNormalTexture(icon)
+				button:Enable()
+			end
+			return
+		end
+
 		local mounts = C_MountJournal.GetNumDisplayedMounts()
 
 		if (mounts > 0) then
 			for index = 1, mounts do
-				--local creatureID, creatureName, spellID, icon, active = GetCompanionInfo("MOUNT", index);
-				local creatureName, spellID, icon, active, isUsable, sourceType, isFavorite, isFactionSpecific, faction, shouldHideOnChar, isCollected, mountID = C_MountJournal.GetDisplayedMountInfo(index)	
-	  			local creatureID = creatureName;
-				
-				  if ( spellID == id ) then
+				local creatureName, spellID, icon, active, isUsable, sourceType, isFavorite, isFactionSpecific, faction, shouldHideOnChar, isCollected, mountID = C_MountJournal.GetDisplayedMountInfo(index)
+				local creatureID = creatureName;
+
+				if ( spellID == id ) then
 					button.creatureID = creatureID;
 					button.creatureName = creatureName;
 					button.spellID = spellID;
@@ -704,10 +824,13 @@ function NecrosisInitSelectedMountButton(button, id)
 						button:Disable();
 					end
 
-					if ( isUsable ) then
-						_G[button:GetName().."ActiveTexture"]:Show();
-					else
-						_G[button:GetName().."ActiveTexture"]:Hide();
+					local activeTexture = _G[button:GetName().."ActiveTexture"]
+					if activeTexture then
+						if ( isUsable ) then
+							activeTexture:Show();
+						else
+							activeTexture:Hide();
+						end
 					end
 
 					break;

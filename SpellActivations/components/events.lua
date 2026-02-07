@@ -146,7 +146,9 @@ function SAO.SPELLS_CHANGED(self, ...)
 end
 
 -- Specific spell learned
+-- Note: LEARNED_SPELL_IN_TAB event does not exist in TBC Classic 2.5.5
 function SAO.LEARNED_SPELL_IN_TAB(self, ...)
+    if SAO.IsTBC() then return end -- Guard: this event should not be registered in TBC
     local spellID, skillInfoIndex, isGuildPerkSpell = ...;
     self:LearnNewSpell(spellID);
 end

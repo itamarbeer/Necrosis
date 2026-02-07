@@ -108,7 +108,7 @@ function Necrosis:SetMiscConfig()
 
 		frame:SetScript("OnEnter", function(self)
 			GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-			local bagName = C_Container.GetBagName(5-math.floor(self:GetValue())-1);  
+			local bagName = Necrosis.Container.GetBagName(5-math.floor(self:GetValue())-1);  
 			if bagName then GameTooltip:SetText(bagName) end
 		end)
 
@@ -117,7 +117,7 @@ function Necrosis:SetMiscConfig()
 		frame:SetScript("OnLeave", function() GameTooltip:Hide() end)
 		
 		frame:SetScript("OnMouseUp", function(self)
-			local bagName = C_Container.GetBagName(5-math.floor(self:GetValue())-1);  
+			local bagName = Necrosis.Container.GetBagName(5-math.floor(self:GetValue())-1);  
 			GameTooltip:SetText(bagName)
 			
 			NecrosisConfig.SoulshardContainer = 4 - math.floor(self:GetValue())
@@ -133,7 +133,7 @@ function Necrosis:SetMiscConfig()
 		end)
 		
 		frame:SetScript("OnValueChanged", function(self) 
-		local bagName = C_Container.GetBagName(5-math.floor(self:GetValue())-1);  
+		local bagName = Necrosis.Container.GetBagName(5-math.floor(self:GetValue())-1);  
 		if bagName then GameTooltip:SetText(bagName) end
 		
 		
@@ -468,11 +468,13 @@ function Necrosis:SetMiscConfig()
 	
 	testButton:SetScript("OnLeave", function(self)
 			self.isTesting = false;
-            self.testTimerTicker:Cancel();
+            if self.testTimerTicker then
+                self.testTimerTicker:Cancel();
+            end
             SAO:DeactivateOverlay(self.fakeSpellID);
             -- Undo hack
             NecrosisSpellActivationOverlayFrame_SetForceAlpha1(false);
- 	
+
 	end)
 	
 	end

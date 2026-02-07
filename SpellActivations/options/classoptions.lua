@@ -105,7 +105,8 @@ function SAO.AddOption(self, optionType, auraID, id, subValues, applyTextFunc, t
 
     cb.ApplyParentEnabling = function()
         -- Enable/disable the checkbox if the parent (i.e. main option) is enabled or not
-        if (NecrosisConfig[optionType].enabled) then
+        local parentEnabled = NecrosisConfig[optionType] and NecrosisConfig[optionType].enabled
+        if (parentEnabled) then
             cb:SetEnabled(true);
             cb:ApplyText();
             setSelectBoxEnabled(sb, true);

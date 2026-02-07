@@ -189,7 +189,10 @@ function HookActionButton_Update(button)
     end
     SAO:UpdateActionButton(button);
 end
-hooksecurefunc("ActionButton_Update", HookActionButton_Update);
+-- TBC Classic Compatibility: ActionButton_Update may not exist in TBC
+if ActionButton_Update then
+    hooksecurefunc("ActionButton_Update", HookActionButton_Update);
+end
 
 -- Grab buttons in the stance bar
 function HookStanceBar_UpdateState()
@@ -218,7 +221,10 @@ function HookStanceBar_UpdateState()
         SAO:UpdateActionButton(button);
     end
 end
-hooksecurefunc("StanceBar_UpdateState", HookStanceBar_UpdateState);
+-- TBC Classic Compatibility: StanceBar_UpdateState may not exist in TBC
+if StanceBar_UpdateState then
+    hooksecurefunc("StanceBar_UpdateState", HookStanceBar_UpdateState);
+end
 
 -- Awake dormant buttons associated to a spellID
 function SAO.AwakeButtonsBySpellID(self, spellID)

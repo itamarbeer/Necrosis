@@ -1,10 +1,10 @@
-## Interface: 30403
+## Interface: 20504
 
-## X-Min-Interface-Wrath: 30403
+## X-Min-Interface-BCC: 20504
 
-## Title     : .|TInterface/AddOns/Necrosis/UI/Icon-Small:16:16|t  Necrosis 8 Wotlk
-## Title-ruRU: .|TInterface/AddOns/Necrosis/UI/Icon-Small:16:16|t  Necrosis Woltk (Русский)
-## Title-frFR: .|TInterface/AddOns/Necrosis/UI/Icon-Small:16:16|t  Necrosis Woltk (Français)
+## Title     : .|TInterface/AddOns/Necrosis/UI/Icon-Small:16:16|t  Necrosis 8 TBC
+## Title-ruRU: .|TInterface/AddOns/Necrosis/UI/Icon-Small:16:16|t  Necrosis TBC (Русский)
+## Title-frFR: .|TInterface/AddOns/Necrosis/UI/Icon-Small:16:16|t  Necrosis TBC (Français)
 
 ## Notes: Warlock UI & Shard Management
 ## Notes-frFR: Gestion graphique des shards, interface Démoniste, ban , asservir 
@@ -16,7 +16,7 @@
 ## X-Localizations: enUS, enGB, deDE, frFR, koKR, zhCN, zhTW, esES, ruRU
 ## X-Category: Warlock
 ## LoadOnDemand: 0
-## SavedVariablesPerCharacter: NecrosisConfig
+## SavedVariablesPerCharacter: NecrosisConfig, NecrosisDebugLog
 
 Necrosis.xml
 
@@ -60,7 +60,7 @@ Speech\Speech-ru.lua
 
 Message.lua
 Spells.lua
-SpellActivations\SpellActivations.lua
+SpellActivations\SpellActivations.xml
 
 Timers\Functions.lua
 Timers\GraphicalTimers.lua

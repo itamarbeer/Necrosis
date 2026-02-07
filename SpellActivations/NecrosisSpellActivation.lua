@@ -90,7 +90,10 @@ function NecrosisSpellActivationOverlay_OnLoad(self)
 	self:RegisterEvent("PLAYER_REGEN_ENABLED");
 	self:RegisterEvent("PLAYER_REGEN_DISABLED");
 	self:RegisterEvent("SPELLS_CHANGED");
-	self:RegisterEvent("LEARNED_SPELL_IN_TAB");
+	-- LEARNED_SPELL_IN_TAB does not exist in TBC Classic 2.5.5
+	if not SAO.IsTBC() then
+		self:RegisterEvent("LEARNED_SPELL_IN_TAB");
+	end
 	self:RegisterEvent("LOADING_SCREEN_DISABLED");
 	self:RegisterEvent("PLAYER_LOGIN");
 	self:RegisterEvent("ADDON_LOADED");

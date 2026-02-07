@@ -24,7 +24,7 @@ local function SetSSAttribs(nostone, reason)
 --		f:SetAttribute("type2", "macro")
 --		str = "/cast Create "..L["SOUL_STONE"] -- 
 		f:SetAttribute("type2", "spell") -- 51
-		str = Necrosis.GetSpellCastName("soulstone")
+		str = Necrosis.GetSpellBaseName("soulstone")
 		--print(Necrosis.GetSpellCastName("soulstone"))
 		--print("Spell dans le bouton",str)
 		--print(NecrosisConfig.ItemSwitchCombat[4])
@@ -65,10 +65,15 @@ _G["DEFAULT_CHAT_FRAME"]:AddMessage(">>>"
 --]]
 
 		-- if the 'Ritual of Summoning' spell is known, then associate it to the soulstone icon as shift-click.
+		-- TBC Classic Compatibility: Use explicit button types instead of wildcard *
 		if Necrosis.IsSpellKnown("summoning") then
-			f:SetAttribute("shift-type*", "spell")
-			f:SetAttribute("shift-spell*", 
-				Necrosis.GetSpellCastName("summoning")) 
+			local summonSpell = Necrosis.GetSpellBaseName("summoning")
+			f:SetAttribute("shift-type1", "spell")
+			f:SetAttribute("shift-spell1", summonSpell)
+			f:SetAttribute("shift-type2", "spell")
+			f:SetAttribute("shift-spell2", summonSpell)
+			f:SetAttribute("shift-type3", "spell")
+			f:SetAttribute("shift-spell3", summonSpell)
 		end
 	end
 
@@ -113,44 +118,49 @@ function Necrosis:MenuAttribute(menu)
 		end
 	]])
 
+	-- TBC Classic Compatibility: In secure handlers, 'button' should be available
+	-- If not, default to LeftButton behavior
 	menuButton:SetAttribute("_onclick", [[
-		self:SetAttribute("lastClick", button)
+		local clickButton = button
+		if not clickButton then clickButton = "LeftButton" end
+
+		self:SetAttribute("lastClick", clickButton)
 		local Etat = self:GetAttribute("state")
-		
-		if  button == "MiddleButton" then
-		
-		
-		
-		
+
+		if clickButton == "MiddleButton" then
+
+
+
+
 		end
-		
-		if  Etat == "Ferme" then
-			if button == "RightButton" then
+
+		if Etat == "Ferme" then
+			if clickButton == "RightButton" then
 				self:SetAttribute("state", "ClicDroit")
-			elseif button == "LeftButton" then
+			elseif clickButton == "LeftButton" then
 				self:SetAttribute("state", "Ouvert")
 			end
 		elseif Etat == "Ouvert" then
-			if button == "RightButton" then
+			if clickButton == "RightButton" then
 				self:SetAttribute("state", "ClicDroit")
-			elseif button == "LeftButton" then
+			elseif clickButton == "LeftButton" then
 				self:SetAttribute("state", "Ferme")
 			end
-		
+
 		elseif Etat == "Combat" then
-			for i, button in ipairs(ButtonList) do
-				if button:IsShown() then
-					--button:Hide()
+			for i, btn in ipairs(ButtonList) do
+				if btn:IsShown() then
+					--btn:Hide()
 				else
-					--button:Show()
+					--btn:Show()
 				end
 			end
-		elseif Etat == "ClicDroit" and button == "LeftButton" then
+		elseif Etat == "ClicDroit" and clickButton == "LeftButton" then
 			self:SetAttribute("state", "Ferme")
-		
+
 		end
-		
-		
+
+
 	]])
 	
 	menuButton:SetAttribute("_onattributechanged", [[
@@ -205,48 +215,52 @@ function Necrosis:SetBuffSpellAttribute(button)
 			_G["DEFAULT_CHAT_FRAME"]:AddMessage("SetBuffSpellAttribute"
 			.." f'"..tostring(button).."'"
 			.." h'"..tostring(f.high_of).."'"
-			.." c'"..tostring(Necrosis.GetSpellCastName(f.high_of) or "nyl").."'"
+			.." c'"..tostring(Necrosis.GetSpellBaseName(f.high_of) or "nyl").."'"
 			)
 		end
 		if f.high_of == 'banish' then
-			local high = Necrosis.GetSpellCastName(f.high_of)
-			-- Do NOT like hard coding but leave for now...
-			--local Rank1 = self.Warlock_Spells[710].InSpellBook and self.Warlock_Spells[710].CastName
-			local Rank1 = GetSpellInfo(710)..GetSpellSubtext(710)
-			if Necrosis.Warlock_Spells[Necrosis.Warlock_Spell_Use[f.high_of]].SpellRank == 2 then -- has rank 2
-				local Rank2 = self.Warlock_Spells[18647].InSpellBook and self.Warlock_Spells[18647].CastName
-				
-				-- so lets use the "harmbutton" special attribute!
-				-- assign Banish(rank 2) to LEFT click 
+			-- TBC Classic: Just use base spell name, WoW handles rank automatically
+			local banishName = Necrosis.GetSpellBaseName("banish") or GetSpellInfo(710) or "Banish"
+
+			if Necrosis.Warlock_Spells[Necrosis.Warlock_Spell_Use[f.high_of]]
+			   and Necrosis.Warlock_Spells[Necrosis.Warlock_Spell_Use[f.high_of]].SpellRank == 2 then
+				-- Has rank 2: Use rank-specific casting via macro
+				local Rank1Name = GetSpellInfo(710) or "Banish"
+				local Rank2Name = GetSpellInfo(18647) or "Banish"
+
+				-- LEFT click: Banish Rank 1 (shorter duration)
 				f:SetAttribute("type1", "macro")
-				f:SetAttribute("macrotext1", "/focus\n/cast "..Rank1)
-				
-				-- assign Banish(rank 1) to RIGHT click 
+				f:SetAttribute("macrotext1", "/focus\n/cast "..Rank1Name.."(Rank 1)")
+
+				-- RIGHT click: Banish Rank 2 (longer duration)
 				f:SetAttribute("type2", "macro")
-				f:SetAttribute("macrotext2q", "/focus\n/cast "..Rank2)
+				f:SetAttribute("macrotext2", "/focus\n/cast "..Rank2Name.."(Rank 2)")
 
-				-- allow focused target to be rebanished with CTRL+LEFT or RIGHT click
-				f:SetAttribute("ctrl-type"..l_click, "spell")
-				f:SetAttribute("ctrl-spell"..l_click, Rank2)
-				f:SetAttribute("ctrl-type"..r_click, "spell")
-				f:SetAttribute("ctrl-spell"..r_click, Rank1)
-			else -- only have rank 1
-				-- left & right click will perform the same macro
-				f:SetAttribute("type*", "macro")
-				f:SetAttribute("macrotext*", "/focus\n/cast "..Rank1) 
+				-- CTRL+click: rebanish focused target
+				f:SetAttribute("ctrl-type1", "spell")
+				f:SetAttribute("ctrl-spell1", Rank1Name)
+				f:SetAttribute("ctrl-type2", "spell")
+				f:SetAttribute("ctrl-spell2", Rank2Name)
+			else
+				-- Only has rank 1
+				f:SetAttribute("type1", "macro")
+				f:SetAttribute("macrotext1", "/focus\n/cast "..banishName)
+				f:SetAttribute("type2", "macro")
+				f:SetAttribute("macrotext2", "/focus\n/cast "..banishName)
 
-				-- Si le démoniste control + click le bouton de banish || if the warlock uses ctrl-click then
-				-- On rebanish la dernière cible bannie || rebanish the previously banished target
-				f:SetAttribute("ctrl-type*", "spell")
-				f:SetAttribute("ctrl-spell*", Rank1) 
+				-- CTRL+click: rebanish focused target
+				f:SetAttribute("ctrl-type1", "spell")
+				f:SetAttribute("ctrl-spell1", banishName)
+				f:SetAttribute("ctrl-type2", "spell")
+				f:SetAttribute("ctrl-spell2", banishName)
 			end
 		else
+			-- TBC Classic Compatibility: Use generic type/spell attributes
 			f:SetAttribute("type", "spell")
-			f:SetAttribute("spell", Necrosis.GetSpellCastName(f.high_of))
-			
+			f:SetAttribute("spell", Necrosis.GetSpellBaseName(f.high_of))
+
 			if f.can_target then
 				f:SetAttribute("unit", "target")
-			else
 			end
 		end
 	end
@@ -284,40 +298,41 @@ function Necrosis:SetPetSpellAttribute(button)
 			.." f'"..tostring(button).."'"
 			.." h'"..tostring(f.high_of).."'"
 			.." p'"..tostring(f.pet).."'"
-			.." c'"..tostring(Necrosis.GetSpellCastName(f.high_of) or "nyl").."'"
+			.." c'"..tostring(Necrosis.GetSpellBaseName(f.high_of) or "nyl").."'"
 			)
 		end
 
 		if f.pet then
 	--print (Necrosis.NameDemon[NecrosisConfig.NecrosisDemonSacrifice],f.high_of )
-			f:SetAttribute("type1", "spell")
-			f:SetAttribute("spell", Necrosis.GetSpellCastName(f.high_of)) 
-						
+			-- TBC Classic Compatibility: Use generic type/spell attributes
+			f:SetAttribute("type", "spell")
+			f:SetAttribute("spell", Necrosis.GetSpellBaseName(f.high_of))
+
 			--Dominiation sur clic droit
-			if Necrosis.IsSpellKnown("domination") then 
+			if Necrosis.IsSpellKnown("domination") then
 				f:SetAttribute("type2", "macro")
-				local str = 
+				local str =
 					"/cast "..Necrosis.GetSpellCastName("domination")
-					.."\n/stopcasting\n/cast "..Necrosis.GetSpellCastName(f.high_of)
+					.."\n/stopcasting\n/cast "..Necrosis.GetSpellBaseName(f.high_of)
 
 
 				f:SetAttribute("macrotext2",str)
-			if Necrosis.NameDemon[NecrosisConfig.NecrosisDemonSacrifice] == f.high_of 
+			if Necrosis.NameDemon[NecrosisConfig.NecrosisDemonSacrifice] == f.high_of
 			then
 			f:SetAttribute("shift-type2", "spell")
-			str2 = Necrosis.GetSpellCastName("sacrifice")			
+			str2 = Necrosis.GetSpellCastName("sacrifice")
 			f:SetAttribute("shift-spell2", str2)
 			--print (str2)
 
 			end
-			
+
 			end
-				
-		
+
+
 		else
+			-- TBC Classic Compatibility: Use generic type/spell attributes
 			f:SetAttribute("type", "spell")
-			f:SetAttribute("spell", Necrosis.GetSpellCastName(f.high_of))
---			
+			f:SetAttribute("spell", Necrosis.GetSpellBaseName(f.high_of))
 		end
 	
 	else
@@ -360,16 +375,18 @@ function Necrosis:SetCurseSpellAttribute(button)
 
 	local f = _G[button]
 	if f then
-		f:SetAttribute("harmbutton", "debuff")
-		f:SetAttribute("type-debuff", "spell")
+		-- TBC Classic Compatibility: Use generic type/spell attributes
+		-- TBC Classic may require the generic form without button numbers
+		local spellName = Necrosis.GetSpellBaseName(f.high_of)
+		f:SetAttribute("type", "spell")
+		f:SetAttribute("spell", spellName)
 		f:SetAttribute("unit", "target")
-		f:SetAttribute("spell-debuff", Necrosis.GetSpellCastName(f.high_of)) 
 
 		if Necrosis.Debug.buttons then
 			_G["DEFAULT_CHAT_FRAME"]:AddMessage("SetCurseSpellAttribute"
 			.." f'"..tostring(f:GetName()).."'"
 			.." h'"..tostring(f.high_of).."'"
-			.." c'"..tostring(Necrosis.GetSpellCastName(f.high_of)).."'"
+			.." c'"..tostring(spellName).."'"
 			)
 		end
 	end
@@ -411,24 +428,29 @@ function Necrosis:StoneAttribute(Steed)
 		local f = _G[Necrosis.Warlock_Buttons.fire_stone.f]
 		if f then
 			f:SetAttribute("type2", "spell")
-			f:SetAttribute("spell2", Necrosis.GetSpellCastName("firestone")) 
+			f:SetAttribute("spell2", Necrosis.GetSpellBaseName("firestone")) 
 		end
 	end
 	if Necrosis.IsSpellKnown("spellstone") then
 		local f = _G[Necrosis.Warlock_Buttons.spell_stone.f]
 		if f then
 			f:SetAttribute("type2", "spell")
-			f:SetAttribute("spell2", Necrosis.GetSpellCastName("spellstone")) 
+			f:SetAttribute("spell2", Necrosis.GetSpellBaseName("spellstone")) 
 		end
 	end
 	if Necrosis.IsSpellKnown("healthstone") then
 		local f = _G[Necrosis.Warlock_Buttons.health_stone.f]
 		if f then
 			f:SetAttribute("type2", "spell")
-			f:SetAttribute("spell2", Necrosis.GetSpellCastName("healthstone")) 
-			f:SetAttribute("shift-type*", "spell")
-			f:SetAttribute("shift-spell*", Necrosis.GetSpellCastName("Ritual_of_Souls")) 			
-
+			f:SetAttribute("spell2", Necrosis.GetSpellBaseName("healthstone"))
+			-- TBC Classic Compatibility: Use explicit button types instead of wildcard *
+			local ritualSpell = Necrosis.GetSpellBaseName("Ritual_of_Souls")
+			f:SetAttribute("shift-type1", "spell")
+			f:SetAttribute("shift-spell1", ritualSpell)
+			f:SetAttribute("shift-type2", "spell")
+			f:SetAttribute("shift-spell2", ritualSpell)
+			f:SetAttribute("shift-type3", "spell")
+			f:SetAttribute("shift-spell3", ritualSpell)
 		end
 	end
 	
@@ -453,7 +475,16 @@ function Necrosis:StoneAttribute(Steed)
 	-- mounts || Pour la monture
 	local f = Necrosis.Warlock_Buttons.mounts.f
 	f = _G[f]
-	
+
+	if Necrosis.Debug.buttons then
+		Necrosis:DebugLog("[TBC] StoneAttribute Mount setup:"
+		.." Steed='"..tostring(Steed).."'"
+		.." f='"..tostring(f and f:GetName()).."'"
+		.." LeftMount='"..tostring(NecrosisConfig.LeftMount).."'"
+		.." RightMount='"..tostring(NecrosisConfig.RightMount).."'"
+		)
+	end
+
 	--print ("Monture "..tostring(Steed))
 	if Steed and f then
 	
@@ -496,45 +527,66 @@ function Necrosis:StoneAttribute(Steed)
 				--print("ismount False")
 		end
 		
-----Set Attributes	Spell or item	
-		
-		if (NecrosisConfig.LeftMount) then
-			local LeftMountName = GetSpellInfo(NecrosisConfig.LeftMount)
-			--print (LeftMountName)
-			if LeftMountName == nil -- then mount is not a spell, is item
-			then -- Mount is a item
-			
-				LeftMountName = GetItemInfo(NecrosisConfig.LeftMount)
-				--print (LeftMountName)
-				f:SetAttribute("spell1", LeftMountName)
-			else -- Mount is a spell
-				f:SetAttribute("spell1", LeftMountName)				
+----Set Attributes	Spell or item
+
+		if (NecrosisConfig.LeftMount) or (NecrosisConfig.LeftMountItem) then
+			-- Check if it's an item-based mount first
+			if NecrosisConfig.LeftMountItem then
+				local itemName = GetItemInfo(NecrosisConfig.LeftMountItem)
+				if itemName then
+					f:SetAttribute("type1", "item")
+					f:SetAttribute("item1", itemName)
+				end
+			elseif NecrosisConfig.LeftMount then
+				local LeftMountName = GetSpellInfo(NecrosisConfig.LeftMount)
+				if LeftMountName then
+					f:SetAttribute("type1", "spell")
+					f:SetAttribute("spell1", LeftMountName)
+				else
+					-- Fallback: try as item ID
+					LeftMountName = GetItemInfo(NecrosisConfig.LeftMount)
+					if LeftMountName then
+						f:SetAttribute("type1", "item")
+						f:SetAttribute("item1", LeftMountName)
+					end
+				end
 			end
 		else
-			local srank1 = self.Warlock_Spells[5784].InSpellBook
-			local srank2 = self.Warlock_Spells[23161].InSpellBook
-
+			local srank1 = self.Warlock_Spells[5784] and self.Warlock_Spells[5784].InSpellBook
+			local srank2 = self.Warlock_Spells[23161] and self.Warlock_Spells[23161].InSpellBook
 
 			local Rank1 = srank1 and self.Warlock_Spells[5784].CastName
 			local Rank2 = srank2 and self.Warlock_Spells[23161].CastName
 			if Rank2 then
 				f:SetAttribute("spell1", Rank2)
 				f:SetAttribute("spell2", Rank1)
-			else
-				f:SetAttribute("spell*", Rank1)
-			end			
+			elseif Rank1 then
+				f:SetAttribute("spell1", Rank1)
+				f:SetAttribute("spell2", Rank1)
+			end
 		end
-		
-		if (NecrosisConfig.RightMount) then
-				
-			local RightMountName = GetSpellInfo(NecrosisConfig.RightMount)
-			if RightMountName == nil 
-			then 
-				RightMountName = GetItemInfo(NecrosisConfig.RightMount) 
-				f:SetAttribute("spell2", RightMountName)
-			else
-				f:SetAttribute("spell2", RightMountName)
-			
+
+		if (NecrosisConfig.RightMount) or (NecrosisConfig.RightMountItem) then
+			-- Check if it's an item-based mount first
+			if NecrosisConfig.RightMountItem then
+				local itemName = GetItemInfo(NecrosisConfig.RightMountItem)
+				if itemName then
+					f:SetAttribute("type2", "item")
+					f:SetAttribute("item2", itemName)
+				end
+			elseif NecrosisConfig.RightMount then
+				local RightMountName = GetSpellInfo(NecrosisConfig.RightMount)
+				if RightMountName then
+					f:SetAttribute("type2", "spell")
+					f:SetAttribute("spell2", RightMountName)
+				else
+					-- Fallback: try as item ID
+					RightMountName = GetItemInfo(NecrosisConfig.RightMount)
+					if RightMountName then
+						f:SetAttribute("type2", "item")
+						f:SetAttribute("item2", RightMountName)
+					end
+				end
 			end
 		end
 		
@@ -563,18 +615,25 @@ function Necrosis:StoneAttribute(Steed)
 
 	
 		end	
-	--print("Attributs Type", f:GetAttribute("type1"),f:GetAttribute("type2"),f:GetAttribute("ctrl-type1"),f:GetAttribute("ctrl-type2"))	
-	--print("Attributs Spell",f:GetAttribute("spell1"),f:GetAttribute("spell2"),f:GetAttribute("ctrl-spell1"),f:GetAttribute("ctrl-spell2"))
-	
+	-- TBC Debug: Log final mount button attributes
+	if Necrosis.Debug.buttons then
+		Necrosis:DebugLog("[TBC] Mount final attrs:"
+		.." type1='"..tostring(f:GetAttribute("type1")).."'"
+		.." spell1='"..tostring(f:GetAttribute("spell1")).."'"
+		.." type2='"..tostring(f:GetAttribute("type2")).."'"
+		.." spell2='"..tostring(f:GetAttribute("spell2")).."'"
+		)
+	end
+
 	end
 
 	local f = Necrosis.Warlock_Buttons.timer.f
 	f = _G[f]
 	if f then
 		-- hearthstone || Pour la pierre de foyer
-		--f:SetAttribute("unit1", "target")
-		f:SetAttribute("type1", "macro")
-		f:SetAttribute("macrotext", "/necrosis")
+		-- Removed left-click config open per user request
+		-- f:SetAttribute("type1", "macro")
+		-- f:SetAttribute("macrotext", "/necrosis")
 		f:SetAttribute("type2", "item")
 		f:SetAttribute("item", self.Translation.Item.Hearthstone)
 	end
@@ -599,15 +658,18 @@ function Necrosis:MainButtonAttribute(self)
 	if not f then return end
 
 	-- Le clic droit ouvre le Menu des options
-	f:SetAttribute("ctrl-type*", "Open")
+	-- TBC Classic Compatibility: Use explicit button types instead of wildcard *
+	f:SetAttribute("ctrl-type1", "Open")
+	f:SetAttribute("ctrl-type2", "Open")
+	f:SetAttribute("ctrl-type3", "Open")
 	f.Open = function()
 		if not InCombatLockdown() then
 			Necrosis:OpenConfigPanel()
 		end
 	end
 
-	local main_cast = Necrosis.GetSpellCastName(NecrosisConfig.MainSpell) --Necrosis:GetSpellName(NecrosisConfig.MainSpell)
-	local second_cast = Necrosis.GetSpellCastName(NecrosisConfig.MainSpell2) 
+	local main_cast = Necrosis.GetSpellBaseName(NecrosisConfig.MainSpell) --Necrosis:GetSpellName(NecrosisConfig.MainSpell)
+	local second_cast = Necrosis.GetSpellBaseName(NecrosisConfig.MainSpell2) 
 	
 	if Necrosis.Debug.buttons then
 		_G["DEFAULT_CHAT_FRAME"]:AddMessage("MainButtonAttribute"
@@ -617,9 +679,10 @@ function Necrosis:MainButtonAttribute(self)
 	end
 	
 		
-	if main_cast ~= "" then 
+	if main_cast ~= "" then
+		-- TBC Classic Compatibility: Use spell1 to match type1
 		f:SetAttribute("type1", "spell")
-		f:SetAttribute("spell", main_cast)
+		f:SetAttribute("spell1", main_cast)
 	end
 	if second_cast ~= "" then 
 		f:SetAttribute("shift-type1", "spell")
@@ -718,14 +781,16 @@ function Necrosis:NoCombatAttribute(SoulstoneMode, FirestoneMode, SpellstoneMode
 	local f = _G[Necrosis.Warlock_Buttons.spell_stone.f]
 	if NecrosisConfig.ItemSwitchCombat[1] and f then
 		f:SetAttribute("type1", "macro")
-		f:SetAttribute("macrotext*","/cast "..NecrosisConfig.ItemSwitchCombat[1].."\n/use 16")
+		-- TBC Classic Compatibility: Use explicit macrotext1 instead of wildcard
+		f:SetAttribute("macrotext1","/cast "..NecrosisConfig.ItemSwitchCombat[1].."\n/use 16")
 	end
 	-- Si on connait l'emplacement de la pierre de feu,
 	-- Alors cliquer sur le bouton de pierre de feu l'équipe.
 	local f = _G[Necrosis.Warlock_Buttons.fire_stone.f]
 	if NecrosisConfig.ItemSwitchCombat[2] and f then
 		f:SetAttribute("type1", "macro")
-		f:SetAttribute("macrotext*", "/cast "..NecrosisConfig.ItemSwitchCombat[2].."\n/use 16")
+		-- TBC Classic Compatibility: Use explicit macrotext1 instead of wildcard
+		f:SetAttribute("macrotext1", "/cast "..NecrosisConfig.ItemSwitchCombat[2].."\n/use 16")
 	end
 end
 
@@ -779,7 +844,8 @@ function Necrosis:InCombatAttribute(Pet, Buff, Curse)
 	f = _G[f]
 	if NecrosisConfig.ItemSwitchCombat[1] and f then
 		f:SetAttribute("type1", "macro")
-		f:SetAttribute("macrotext*", "/cast "..NecrosisConfig.ItemSwitchCombat[1].."\n/use 16")
+		-- TBC Classic Compatibility: Use explicit macrotext1 instead of wildcard
+		f:SetAttribute("macrotext1", "/cast "..NecrosisConfig.ItemSwitchCombat[1].."\n/use 16")
 	end
 
 	-- Si on connait le nom de la pierre de feu,
@@ -788,7 +854,8 @@ function Necrosis:InCombatAttribute(Pet, Buff, Curse)
 	f = _G[f]
 	if NecrosisConfig.ItemSwitchCombat[2] and f then
 		f:SetAttribute("type1", "macro")
-		f:SetAttribute("macrotext*", "/cast "..NecrosisConfig.ItemSwitchCombat[2].."\n/use 16")
+		-- TBC Classic Compatibility: Use explicit macrotext1 instead of wildcard
+		f:SetAttribute("macrotext1", "/cast "..NecrosisConfig.ItemSwitchCombat[2].."\n/use 16")
 	end
 
 	-- Si on connait le nom de la pierre de soin,
@@ -846,9 +913,10 @@ function Necrosis:HealthstoneUpdateAttribute(nostone)
 	end
 
 	if Necrosis.Debug.buttons then
-		_G["DEFAULT_CHAT_FRAME"]:AddMessage("HealthstoneUpdateAttribute"
-		.." a'"..(tostring(nostone) or "nyl")..'"'
-		.." s'"..(NecrosisConfig.ItemSwitchCombat[3] or "nyl")..'"'
+		Necrosis:DebugLog("[TBC] HealthstoneUpdateAttribute"
+		.." nostone='"..tostring(nostone).."'"
+		.." ItemSwitch[3]='"..tostring(NecrosisConfig.ItemSwitchCombat[3] or "nyl").."'"
+		.." spell='"..tostring(Necrosis.GetSpellCastName("healthstone")).."'"
 		)
 	end
 
@@ -856,7 +924,10 @@ function Necrosis:HealthstoneUpdateAttribute(nostone)
 	-- Un clic gauche crée la pierre
 	if nostone then
 		f:SetAttribute("type1", "spell") -- 52
-		f:SetAttribute("spell1", Necrosis.GetSpellCastName("healthstone")) 
+		f:SetAttribute("spell1", Necrosis.GetSpellBaseName("healthstone"))
+		if Necrosis.Debug.buttons then
+			Necrosis:DebugLog("[TBC] HealthstoneUpdateAttribute - nostone, set type1/spell1 to create")
+		end
 		return
 	end
 
@@ -865,9 +936,15 @@ function Necrosis:HealthstoneUpdateAttribute(nostone)
 		f:SetAttribute("macrotext1", "/stopcasting \n/use "..NecrosisConfig.ItemSwitchCombat[3])
 		f:SetAttribute("type3", "Trade")
 		f:SetAttribute("ctrl-type1", "Trade")
-		f:SetAttribute("shift-type*", "spell")
-		f:SetAttribute("shift-spell*", Necrosis.GetSpellCastName("Ritual_of_Souls")) 
-		
+		-- TBC Classic Compatibility: Use explicit button types instead of wildcard *
+		local ritualSpell = Necrosis.GetSpellBaseName("Ritual_of_Souls")
+		f:SetAttribute("shift-type1", "spell")
+		f:SetAttribute("shift-spell1", ritualSpell)
+		f:SetAttribute("shift-type2", "spell")
+		f:SetAttribute("shift-spell2", ritualSpell)
+		f:SetAttribute("shift-type3", "spell")
+		f:SetAttribute("shift-spell3", ritualSpell)
+
 		f.Trade = function () self:TradeStone() end
 	end
 end
@@ -893,7 +970,9 @@ function Necrosis:SpellstoneUpdateAttribute(nostone)
 	-- Un clic gauche crée la pierre
 	if nostone then
 		f:SetAttribute("type1", "spell") -- 53
-		f:SetAttribute("spell*", Necrosis.GetSpellCastName("spellstone")) 
+		-- TBC Classic Compatibility: Use explicit spell attributes
+	f:SetAttribute("spell1", Necrosis.GetSpellBaseName("spellstone"))
+	f:SetAttribute("spell2", Necrosis.GetSpellBaseName("spellstone")) 
 		return
 	end
 
@@ -901,7 +980,8 @@ function Necrosis:SpellstoneUpdateAttribute(nostone)
 --	f:SetAttribute("type1", "item")
 --	f:SetAttribute("item1", NecrosisConfig.ItemSwitchCombat[1])
 	f:SetAttribute("type1", "macro")
-	f:SetAttribute("macrotext*", "/cast "..NecrosisConfig.ItemSwitchCombat[1].."\n/use 16")
+	-- TBC Classic Compatibility: Use explicit macrotext1 instead of wildcard
+	f:SetAttribute("macrotext1", "/cast "..NecrosisConfig.ItemSwitchCombat[1].."\n/use 16")
 	end
 
 end
@@ -926,7 +1006,9 @@ function Necrosis:FirestoneUpdateAttribute(nostone)
 	-- Un clic gauche crée la pierre
 	if nostone then
 		f:SetAttribute("type1", "spell") -- 54
-		f:SetAttribute("spell*", Necrosis.GetSpellCastName("firestone")) 
+		-- TBC Classic Compatibility: Use explicit spell attributes
+	f:SetAttribute("spell1", Necrosis.GetSpellBaseName("firestone"))
+	f:SetAttribute("spell2", Necrosis.GetSpellBaseName("firestone")) 
 		return
 	end
 

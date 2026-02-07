@@ -108,9 +108,11 @@ function NecrosisSpellActivationOverlayOptionsPanel_Init(self)
     _G[soundSlider:GetName().."High"]:SetText(ENABLE);
     soundSlider:SetMinMaxValues(0, 1);
     soundSlider:SetValueStep(1);
-    soundSlider.initialValue = NecrosisConfig.alert.sound;
+    NecrosisConfig.alert = NecrosisConfig.alert or {}
+    soundSlider.initialValue = NecrosisConfig.alert.sound or 0;
     soundSlider:SetValue(soundSlider.initialValue);
     soundSlider.ApplyValueToEngine = function(self, value)
+        NecrosisConfig.alert = NecrosisConfig.alert or {}
         NecrosisConfig.alert.sound = value;
         SAO:ApplySpellAlertSound();
     end
@@ -161,9 +163,11 @@ function NecrosisSpellActivationOverlayOptionsPanel_Init(self)
 
     local glowingButtonCheckbox = NecrosisSpellActivationOverlayOptionsPanelGlowingButtons;
     glowingButtonCheckbox.Text:SetText("Glowing Buttons");
-    glowingButtonCheckbox.initialValue = NecrosisConfig.glow.enabled;
+    NecrosisConfig.glow = NecrosisConfig.glow or {}
+    glowingButtonCheckbox.initialValue = NecrosisConfig.glow.enabled or false;
     glowingButtonCheckbox:SetChecked(glowingButtonCheckbox.initialValue);
     glowingButtonCheckbox.ApplyValueToEngine = function(self, checked)
+        NecrosisConfig.glow = NecrosisConfig.glow or {}
         NecrosisConfig.glow.enabled = checked;
         for _, checkbox in ipairs(NecrosisSpellActivationOverlayOptionsPanel.additionalCheckboxes.glow or {}) do
             -- Additional glowing checkboxes are enabled/disabled depending on the main glowing checkbox

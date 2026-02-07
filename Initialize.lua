@@ -6,12 +6,15 @@
 -- On définit _G comme étant le tableau contenant toutes les frames existantes.
 local _G = getfenv(0)
 
+-- TBC Classic Compatibility: GetAddOnMetadata may not exist in all versions
+local GetAddOnMetadata = GetAddOnMetadata or (C_AddOns and C_AddOns.GetAddOnMetadata)
+
 Necrosis = {}
 SAO ={}
 NECROSIS_ID = "Necrosis"
 
 Necrosis.Data = {
-	Version = GetAddOnMetadata("Necrosis", "Version"),
+	Version = GetAddOnMetadata and GetAddOnMetadata("Necrosis", "Version") or "8.0.4",
 	AppName = "Necrosis",
 	LastConfig = "8.0.6",
 	Enabled = false,
@@ -34,12 +37,34 @@ Necrosis.Debug = {
 	events 			= false, -- various events tracked, chatty but informative; overlap with spells_cast
 	spells_init 	= false, -- setting spell data and highest and helper tables
 	spells_cast 	= false, -- spells as they are cast and some resulting actions and auras; overlap with events
-	timers 			= false	, -- track as they are created and removed
-	buttons 		= false , -- buttons and menus as they are created and updated
+	timers 			= false, -- track as they are created and removed
+	buttons 		= false, -- buttons and menus as they are created and updated
 	bags			= false, -- what is found in bags and shard management - could be very chatty on large, full bags
 	tool_tips		= false, -- spell info that goes into tool tips
 	speech			= false, -- steps to produce the 'speech' when summoning
+	clicks			= false, -- track button clicks and attribute resolution
 	}
+
+-- TBC Debug: Log storage that saves to file
+NecrosisDebugLog = NecrosisDebugLog or {}
+
+-- Helper function to log debug messages (saves to file for easy sharing)
+function Necrosis:DebugLog(msg)
+	-- Add timestamp
+	local timestamp = date("%H:%M:%S")
+	local logEntry = "["..timestamp.."] "..msg
+
+	-- Save to table (will be written to SavedVariables)
+	table.insert(NecrosisDebugLog, logEntry)
+
+	-- Keep only last 200 entries to avoid huge files
+	while #NecrosisDebugLog > 200 do
+		table.remove(NecrosisDebugLog, 1)
+	end
+
+	-- Also print to chat
+	_G["DEFAULT_CHAT_FRAME"]:AddMessage(logEntry)
+end
 
 --local ntooltip = CreateFrame("Frame", "NecrosisTooltip", UIParent, BackdropTemplateMixin and "GameTooltipTemplate");
 local nbutton  = CreateFrame("Button", "NecrosisButton", UIParent, "SecureActionButtonTemplate")
@@ -69,7 +94,7 @@ local Events = {
 	"UNIT_MANA",
 	"UNIT_HEALTH",
 	"UNIT_POWER_UPDATE",
-	"LEARNED_SPELL_IN_TAB",
+	-- "LEARNED_SPELL_IN_TAB", -- Removed: Does not exist in TBC Classic 2.5.5
 	"PLAYER_TARGET_CHANGED",
 	"TRADE_REQUEST",
 	"TRADE_REQUEST_CANCEL",
